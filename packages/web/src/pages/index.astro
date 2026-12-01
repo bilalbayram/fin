@@ -2,20 +2,34 @@
 const githubHref = "https://github.com/bilalbayram/fin"
 const reports = [
   {
+    ticker: "GOOGL",
+    date: "2026-12-01",
+    badge: "fin skill",
+    isCurrent: true,
+    href: "/reports/GOOGL-2026-12-01.pdf",
+    source: "reports/GOOGL/2026-12-01/GOOGL-2026-12-01.pdf",
+  },
+  {
     ticker: "AAPL",
     date: "2026-03-24",
+    badge: "earlier pipeline",
+    isCurrent: false,
     href: "/reports/AAPL-2026-03-24.pdf",
     source: "reports/AAPL/2026-03-24/AAPL-2026-03-24.pdf",
   },
   {
     ticker: "TSLA",
     date: "2026-02-14",
+    badge: "earlier pipeline",
+    isCurrent: false,
     href: "/reports/TSLA-2026-02-14.pdf",
     source: "reports/TSLA/2026-02-14/TSLA-2026-02-14.pdf",
   },
   {
     ticker: "LLY",
     date: "2026-02-14",
+    badge: "earlier pipeline",
+    isCurrent: false,
     href: "/reports/LLY-2026-02-14.pdf",
     source: "reports/LLY/2026-02-14/LLY-2026-02-14.pdf",
   },
@@ -133,10 +147,11 @@ const points = [
       <section id="reports" class="reports" aria-labelledby="reports-title">
         <header>
           <p class="kicker">Sample reports</p>
-          <h2 id="reports-title">Earlier report examples</h2>
+          <h2 id="reports-title">Report examples</h2>
           <p class="intro">
-            These PDFs came from the earlier report pipeline. The skill now writes markdown reports and
-            exports a PDF only when you ask for one.
+            The GOOGL report was generated with the current <code>fin</code> skill (primary SEC EDGAR filings,
+            reproducible code math, and PDF export on request). The other three PDFs are from the earlier report
+            pipeline.
           </p>
         </header>
 
@@ -145,7 +160,10 @@ const points = [
             <article class="report-card">
               <div class="card-head">
                 <div>
-                  <h3>{report.ticker}</h3>
+                  <div class="card-title-row">
+                    <h3>{report.ticker}</h3>
+                    <span class={report.isCurrent ? "badge current" : "badge"}>{report.badge}</span>
+                  </div>
                   <p>{report.date}</p>
                 </div>
                 <a href={report.href} target="_blank" rel="noopener noreferrer">Open PDF</a>
@@ -474,6 +492,32 @@ const points = [
   color: var(--accent);
 }
 
+.card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.42rem;
+  border: 1px solid var(--line);
+  font-family: "IBM Plex Mono", "SFMono-Regular", "Consolas", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: rgb(255 255 255 / 72%);
+}
+
+.badge.current {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
 .card-head p {
   margin: 0.2rem 0 0;
   font-family: "IBM Plex Mono", "SFMono-Regular", "Consolas", monospace;
@@ -659,6 +703,16 @@ const points = [
 
   .path code {
     color: #f2f4f8;
+  }
+
+  .badge {
+    background: rgb(26 29 35 / 86%);
+  }
+
+  .badge.current {
+    background: #f3f4f6;
+    border-color: #f3f4f6;
+    color: #0f1115;
   }
 }
 
